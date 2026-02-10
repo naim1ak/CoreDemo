@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "BlogListExcel";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h1>Blog Excel Listesi</h1>
+<br />
+
+<a href="/Admin/Blog/ExportStaticExcelBlogList"
+   id="btnExcel"
+   class="btn btn-primary"
+   onclick="disableButton(this)">
+    Excel Listesini İndir
+</a>
+
+<script>
+    function disableButton(btn) {
+        if (btn.classList.contains("disabled")) {
+            return false;
+        }
+
+        btn.classList.add("disabled");
+        btn.innerText = "İndiriliyor...";
+        btn.style.pointerEvents = "none";
+
+        setTimeout(() => {
+            btn.classList.remove("disabled");
+            btn.innerText = "Excel Listesini İndir";
+            btn.style.pointerEvents = "auto";
+        }, 1000);
+
+        return true;
+    }
+</script>

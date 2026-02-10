@@ -1,0 +1,82 @@
+﻿KATMANLI MİMARİ
+-Kod tekrarını önlemek
+-Dry Don't Repeat Yourself
+-Projeye olan hakimiyet artar
+-Kod okunaklığı artar
+-Clean Code yapısı sağlanır
+-Hata yönetimi kolaylaşır
+
+N Tier Arc.
+-Entity Layer → Veritabanı tablolarını temsil eden model (class) nesnelerinin bulunduğu katman
+-Data Access Layer → Veritabanı işlemlerinin (CRUD) yapıldığı katman
+-Business Layer → İş kuralları ve doğrulama (validasyon) işlemlerinin uygulandığı katman
+-Presentation Layer → Kullanıcı arayüzü ve sunum işlemlerinin yapıldığı katman
+-Core Layer → Ortak, bağımsız ve tüm katmanlarca kullanılan altyapı kodlarının bulunduğu katman
+-API → Uygulamanın dış sistemlerle veri alışverişi yapmasını sağlayan servis katmanı
+
+Yeni Projede;
+Makale
+Kategori
+Yazarlar
+Hakkımda
+Adres
+
+		---------------->
+E	-->	DA	-->	B	-->	P,UI
+--------------->	 
+------------------------->
+
+
+Generic Repository
+
+CRUD - Create, Read, Update, Delete
+Her bir crud operasyonuna ait bir metot tanımlanacak.
+Metotların imzası olarak interfaceler kullanılacak.
+Abstract üzerinde soyut ifade olarak interfaceleri tanımlar
+Concrete üzerinde somut ifade olarak bu interfaceler içinde yer alan metotların iöüçini doldur!
+Generic --> Bölümüne uygulanacak
+Ekleme-Silme-Güncelleme için Void kullanılacak
+
+-----------
+Business Katmanında Abstract Klasörü içinde yer alan Interfaceler Service olarak adlandırılıyor.
+Business KAtmanında Concrete Klasörü içinde yer alan sınıflar Manager olarak adlandırılıyor.
+
+-----------
+Entity Layer
+Data Access Layer
+Business --> Validation - Validasyon - Geçerlilik kuralları, fluentValidation
+
+----------
+ViewComponent birer Partial a benziyor. 
+Partiallara direk Url üzerinden direk erişim var. Ama Component üzerinden direk Url üzerinden erişim yok.
+
+Asp.Net Core ile ViewComponent geldi.
+ViewComponent başlangıçta default.cshtml olarak atanır.
+views/components/... veya views/shared/components/... başlangıçta bu yollarda olmalıdır.
+
+----------
+Ekleme işlemi yapılırken HttpGet ile HttpPost attributelerinin tanımlandığı metotların isimleri aynı olmak zorundadır.
+HtthGet  --> Sayfa Yüklenince
+HttpPost --> Sayfada buton tetiklenince
+
+HttpGet attribute komutu sayfada kategorize veya benzeri işlemler kullanılırken sayfa yüklendiği anda listelenmesi istenen niteliklerde kullanılabilir.
+HttpPost parametre alması gerekiyor.
+
+----------
+AREAS 
+
+----------
+SCRIPTS
+- Static Chart	-Dynamic Chart	-Ajax	-Api
+		Google Chart
+
+----------
+IDENTITY
+user, login, claim, role ----> Relation
+
+IdentityDbContext --> Context sınıfından miras alır ve Context sınıfına ait bütün özellikleri kullanabilir.
+
+Register --> Identity
+Login --> Identity
+Role
+Exception Message
